@@ -44,10 +44,15 @@ jobs:
           const targets = [];
           for (const row of set.rows) {
             if (!row || !['name', 'url', 'line'].every(k => typeof row[k] === 'string' && row[k].trim() && !/[\r\n]/.test(row[k]))) throw Error('Each row needs nonempty single-line name, url and line');
-            if (!repo.test(row.name) || row.url !== `https://github.com/aunysillyme/${row.name}` || row.line.includes('<!--')) throw Error(`Invalid set row: ${row.name}`);
+            const personal = row.url === `https://github.com/aunysillyme/${row.name}`;
+            const devName = row.name === 'decompose' ? 'aunx-decompose' : row.name;
+            const organization = row.url === `https://github.com/aunysillyme-dev/${devName}`;
+            if (!repo.test(row.name) || !(personal || organization) || row.line.includes('<!--')) throw Error(`Invalid set row: ${row.name}`);
             const key = row.name.toLowerCase();
             if (names.has(key)) throw Error(`Duplicate set row: ${row.name}`);
             names.add(key);
+            // The full catalog is distributed, but the sync app targets personal repositories only.
+            if (organization) continue;
             targets.push({ target: `aunysillyme/${row.name}`, kind: 'set' });
           }
           if (!Array.isArray(extras)) throw Error('Extra targets must be an array');
