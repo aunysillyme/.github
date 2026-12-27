@@ -1,6 +1,6 @@
 # .github
 
-Account-wide defaults for aunysillyme repos: funding links, contributing guide, SECURITY.md, support page and issue forms. A repository's own file of the same type replaces the default.
+Account-wide defaults for aunysillyme repos: funding links, contributing guide, code of conduct, SECURITY.md, support page, issue forms, and pull request template. A repository's own file of the same type replaces the default.
 
 ## Set sync
 
